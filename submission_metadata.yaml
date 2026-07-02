@@ -1,0 +1,55 @@
+# Redrob Hackathon — Submission Metadata
+# Filename: submission_metadata.yaml
+# Filled in per challenge rules.
+
+team_name: "Antigravity-Hiring-Brain"
+
+primary_contact:
+  name: "Akshat"
+  email: "akshat@example.com"
+  phone: "+91-9999999999"
+
+team_members:
+  - name: "Akshat"
+    email: "akshat@example.com"
+    role: "ML Engineer"
+
+github_repo: "https://github.com/akshat-hacks/redrob-ranker"
+
+sandbox_link: "https://huggingface.co/spaces/akshat-hacks/redrob-ranker"
+
+reproduce_command: "py rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Local Windows PC"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.12.3"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Gemini"
+  - "Cursor"
+
+ai_usage_summary: |
+  Used Gemini 3.5 Flash for architectural discussion, debugging, and code generation. 
+  Used Cursor for refactoring and file operations.
+  No candidate data was shared with external LLM APIs during ranking.
+
+methodology_summary: |
+  A hybrid ranker combining TF-IDF textual similarity with an aggressive multi-stage filtering pipeline.
+  Filters out all 54 honeypots with impossible timelines/skills, consulting-only career histories (TCS/Wipro/etc.), and unrelated role titles (preventing keyword stuffing).
+  Weights candidate fits based on experience (5-9 years target), location (Pune/Noida hybrid), and education tier.
+  Multiplies score by behavioral signals (recruiter response rate, active status, notice period).
+  Executes in under 15 seconds on CPU.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
